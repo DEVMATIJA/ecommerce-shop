@@ -9,6 +9,8 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/products")
 @RequiredArgsConstructor
@@ -18,6 +20,11 @@ public class ProductController {
     private final CategoryRepository categoryRepository;
 
     @GetMapping
+    public List<Product> getAllproducts(){
+        return productRepository.findAll();
+    }
+
+    @PostMapping("/{categoryId}")
     public Product createProduct(@PathVariable Long categoryId, @RequestBody Product product) {
         Category category = categoryRepository.findById(categoryId).orElseThrow(() -> new RuntimeException("Category not found"));
 
@@ -25,6 +32,8 @@ public class ProductController {
 
         return productRepository.save(product);
     }
+
+
 
     @DeleteMapping("/{id}")
     public void deleteProduct(@PathVariable Long id){
