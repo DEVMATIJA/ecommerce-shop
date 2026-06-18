@@ -20,7 +20,11 @@ public class OrderControll {
     private final OrderRepository orderRepository;
 
     @PostMapping
-    public Order createOrder(@RequestBody CreateOrderRequest request){
+    public Order createOrder(
+            @RequestBody CreateOrderRequest request,
+            @org.springframework.security.core.annotation.AuthenticationPrincipal com.example.ecommerce_shop.entity.User user
+    ) {
+        request.setUserId(user.getId());
         return orderService.createOrder(request);
     }
 

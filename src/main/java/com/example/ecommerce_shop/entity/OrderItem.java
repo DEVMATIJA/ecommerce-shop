@@ -1,9 +1,10 @@
 package com.example.ecommerce_shop.entity;
 
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.*;
-
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 @Entity
 @Table(name = "order_items")
 @Getter
@@ -21,6 +22,7 @@ public class OrderItem {
 
     private Double price;
 
+    @JsonBackReference
     @ManyToOne
     @JoinColumn(name = "order_id")
     private Order order;
