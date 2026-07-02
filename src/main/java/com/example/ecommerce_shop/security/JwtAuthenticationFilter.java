@@ -1,7 +1,6 @@
 package com.example.ecommerce_shop.security;
 
 
-import com.example.ecommerce_shop.config.SecurityConfig;
 import com.example.ecommerce_shop.entity.User;
 import com.example.ecommerce_shop.repository.UserRepository;
 import jakarta.servlet.FilterChain;
